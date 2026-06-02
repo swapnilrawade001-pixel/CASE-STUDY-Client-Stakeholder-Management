@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWSMOSIS - Case Study Client Stakeholder Management</title>
+    <!-- Tailwind CSS for modern premium layout -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Stable html2pdf.js library for offline layout processing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b0764 0%, #1e3a8a 50%, #9d174d 100%);
+        }
+        .hero-overlay {
+            background-color: #1e1b4b;
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                              radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        }
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-md px-6 py-4 flex justify-between items-center">
+        <!-- AWSMOSIS Updated Logo Link -->
+        <div class="flex items-center">
+            <img src="logo_2.png" alt="AWSMOSIS" class="h-14 object-contain" crossorigin="anonymous" onerror="this.style.display='none'; document.getElementById('logo-fallback-1').style.display='block';">
+            <div id="logo-fallback-1" class="hidden flex flex-col">
+                <div class="flex items-center space-x-1 text-2xl font-bold tracking-tight text-violet-950" style="font-family: 'Playfair Display', serif;">
+                    <span>AWSMOS</span><span class="text-pink-600 flex items-center">I<span class="text-xs align-super ml-0.5 font-sans">TM</span></span>S
+                </div>
+                <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold italic -mt-1">Transition Redefined...</span>
+            </div>
+        </div>
+        
+        <!-- VALO Pure Code Logo -->
+        <div class="flex items-center">
+            <img src="valo.png" alt="VALO" class="h-10 object-contain" crossorigin="anonymous" onerror="this.style.display='none'; document.getElementById('logo-fallback-2').style.display='block';">
+            <div id="logo-fallback-2" class="hidden">
+                <svg class="h-7" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="10" y="45" font-family="'Inter', sans-serif" font-weight="300" font-size="42" fill="#4c1d95" letter-spacing="4">V</text>
+                    <text x="52" y="45" font-family="'Inter', sans-serif" font-weight="700" font-size="42" fill="#db2777" letter-spacing="4">/\</text>
+                    <text x="110" y="45" font-family="'Inter', sans-serif" font-weight="400" font-size="42" fill="#4c1d95" letter-spacing="4">LO</text>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-8">
+        
+        <!-- STEP 1: FRONT PAGE LANDING WITH REQUIRED NAME -->
+        <div id="step-login" class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transition-all duration-300 grid grid-cols-1 md:grid-cols-2 my-4">
+            
+            <div class="hero-overlay relative p-8 text-white flex flex-col justify-between min-h-[350px] md:min-h-full">
+                <div class="absolute inset-0 bg-slate-950/40 backdrop-blur-[1px]"></div>
+                <div class="relative z-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-pink-400 bg-pink-950/50 px-2.5 py-1 rounded-full border border-pink-800/30">Executive Gateway</span>
+                    <h2 class="text-3xl font-bold tracking-tight serif-title mt-4 text-white">Case Study Client Stakeholder Management</h2>
+                </div>
+                <div class="relative z-10 border-l-2 border-pink-500 pl-4 mt-8">
+                    <p class="text-slate-300 text-xs leading-relaxed">Benchmark your leadership reactions, tactical choices, and corporate stakeholder calibration matrix.</p>
+                </div>
+            </div>
+
+            <div class="p-8 md:p-12 flex flex-col justify-center space-y-6 bg-slate-50/50">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Participant Login</h3>
+                    <p class="text-slate-500 text-xs mt-1">Please specify your identity parameters to initialize the assessment environment.</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Participant Full Name</label>
+                        <input type="text" id="participant-name" placeholder="Enter full name for verification" class="w-full px-4 py-3 bg-white rounded-lg border border-slate-300 focus:ring-2 focus:ring-violet-600 focus:border-violet-600 outline-none transition-all shadow-sm font-medium text-sm">
+                    </div>
+                    
+                    <button onclick="startAssessment()" class="w-full gradient-bg hover:opacity-95 text-white font-semibold py-3.5 px-4 rounded-lg shadow-md hover:shadow-xl transition-all cursor-pointer tracking-wide text-sm">
+                        Launch Simulation Suite
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASSESSMENT ENGINE HOUSING -->
+        <div id="step-assessment" class="hidden space-y-6">
+            
+            <!-- Dashboard Tracker Header -->
+            <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-xl flex justify-between items-center relative overflow-hidden">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-pink-400 font-bold">Assessment Module Suite</span>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight serif-title mt-1">Case Study Client Stakeholder Management</h1>
+                </div>
+                <div class="bg-slate-800/80 backdrop-blur-md px-4 py-2 rounded-xl border border-slate-700/60 z-10 text-right">
+                    <p class="text-[9px] uppercase text-slate-400 font-bold tracking-wider">Candidate Profile</p>
+                    <p class="font-bold text-pink-400 text-xs id-display">Participant</p>
+                </div>
+            </div>
+
+            <!-- UNFILTERED CORE CASE MATERIAL -->
+            <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <button onclick="toggleDossier()" class="w-full border-b border-slate-200 bg-slate-50 px-6 py-3 flex items-center justify-between cursor-pointer hover:bg-slate-100/70 transition-all">
+                    <div class="flex items-center space-x-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        <svg class="w-4 h-4 text-violet-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                        <span>Unfiltered Context Reference Material</span>
+                    </div>
+                    <span id="dossier-toggle-text" class="text-[11px] text-violet-700 font-bold uppercase tracking-wider">Collapse Material ▲</span>
+                </button>
+                <div id="dossier-content" class="p-6 text-slate-600 text-xs leading-relaxed space-y-4 max-h-[260px] overflow-y-auto bg-white transition-all duration-300">
+                    <div>
+                        <h4 class="font-bold text-slate-900 uppercase text-[10px] tracking-wider mb-1">ABOUT YOUR COMPANY</h4>
+                        <p>Technology ONE provides innovative and comprehensive services and solutions that span cloud; systems integration and application management; security; intelligent platform services; infrastructure services; software engineering services; data and artificial intelligence; and global delivery through its Advanced Technology Centers. The company believes in continuously innovating its services, capabilities and platforms through early adoption of new technologies such as blockchain, robotics, 5G, quantum computing and Edge computing. The company has undergone several internal re-organizations and implemented a new growth model to reinforce its position as a leading global professional services company. The competition in the marketplace has increased, which in turn has raised the demand on employees and management of Technology ONE to respond to the ever-changing needs of customers who are now in need to transform every part of their business. Technology ONE is a key partner of a broad range of technology providers including Congo Web Services, Spherical, CloudForce, MVTear and many others. Strong ecosystem relationships give the company a significant competitive advantage. A key element of Technology ONE’s growth strategy is its people - As a talent- and innovation led organization; across its entire business its people have highly specialized skills that drive our differentiation and competitiveness. The company is deeply committed to investing in its people to ensure they have opportunities to learn and grow in their careers through their work experience and continued development, training and reskilling, and it has an unwavering commitment to inclusion and diversity.</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h4 class="font-bold text-slate-900 uppercase text-[10px] tracking-wider mb-1">ABOUT YOUR CLIENT</h4>
+                        <p>Global-All is a global motor products company, headquartered in Detroit, USA. It employs 150,000 people and has 80 production facilities in 20 countries. The company is into that production and sales of motor products, majorly to consumer segment while also having a significant dealer network. It has a focus on innovation, and is known for continuous introduction of novel products to the market. While it has managed to grow revenues (USD 19 billion in the last fiscal year, 5% year-on-year growth), it is struggling to maintain profitability. Costs have recently come under pressures due to fierce competition, rising labor wages, talent shortage and regulatory issues in the countries that Global-All operates in.</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h4 class="font-bold text-slate-900 uppercase text-[10px] tracking-wider mb-1">ABOUT YOUR PROJECT</h4>
+                        <p>Globall-All was looking to increase the sales of its products achieved through digital channels. This was one of the pain points that their CMO had brought up frequently – Globall-All was unable to manage customer relationships and struggled with its digital marketing initiatives. Technology ONE was brought in to help ease their troubles and help them grow in these new channels with advanced business intelligence and marketing analytics through new application development, maintenance and support. The new updated systems are currently only being deployed in the Maturias. The company aims to expand this offering to the Emerging geographies provided Technology ONE is able to deliver strong results on this initial deployment. Kate Beck who is the VP of IT and is spearheading this initiative for the CMO, joined Globall-All the previous year and is eager to prove herself in the organization. A successful implementation of the company’s digital marketing and CRM initiative would certainly help her do that.</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h4 class="font-bold text-slate-900 uppercase text-[10px] tracking-wider mb-1">ABOUT YOU</h4>
+                        <p>You have been selected to be the Delivery lead for this project over the next two exciting years. You are currently a CL 8 manager, with over 3 years of experience in Technology ONE and 10 years in the industry. You are on track for a promotion to the next level and have consistently received positive feedback about your ability to manage project timelines and handle unexpected project challenges and client requests. You are managing a diverse team which comes with its own sets of challenges. Not only are you required to play the role of true client partner working towards 360-value for the client but are also expected to manage your team and their development.</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h4 class="font-bold text-slate-900 uppercase text-[10px] tracking-wider mb-1">ABOUT YOUR STAKEHOLDER</h4>
+                        <p>Kate Beck is a VP in the IT department at Globall-All. Even though Kate has been satisfied with Technology ONE’s offering, she has increasingly flagged issues that made her uncomfortable. She is generally pleasant to work with and likes a structured approach to discussions and meetings. She brings on-board an experience spanning nearly 20 years. She started off as a software engineer but moved into the IT division soon after. She holds an undergraduate degree in Computer Engineering and an MBA from Stanford University. She has two children and enjoys spending time with them. Kate is an avid reader and subscribes to various analytics magazines to keep abreast of industry and business trends in this regard. As a result, she is knowledgeable about competitor practices as well as the latest in the space of Business Intelligence. Since Kate loves to spend time with her children, she enjoys having flexibility in her work schedule. She needs to be able to access the solutions Technology ONE or any other partner provides at any given time and from multiple locations and/or devices. She values timeliness so that she can complete her tasks in a methodical manner. Kate takes immense pride in being able to fulfil her responsibilities and wants to be kept in the loop regarding any developments related to her work. She gets upset if her requests are not considered or catered to, as she believes that demonstrates a lack of respect for her time and effort. Based on her industry knowledge, she understands the value that Technology ONE’s offerings bring to her company and does not want to compromise on the quality of services. However, given the current performance of Technology ONE, she feels that there is a noticeable dip in the quality of work. As a result, she has to spend more time to monitor the implementation roll-out - which is taking away from her valuable time she spends with her family.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INDIVIDUAL SCREEN CHANNELS -->
+            <form id="assessment-form">
+                
+                <!-- PAGE 1 SCREEN -->
+                <div id="page-moment1" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <span class="text-pink-600 font-bold uppercase tracking-wider text-[10px]">Strategic Layer 1 of 3</span>
+                        <span class="text-xs font-semibold text-slate-400">Section: Team Inclusivity Matrix</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 serif-title">Moment 1: Shweta’s Reservations​</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed bg-amber-50/60 p-4 rounded-xl border border-amber-100 font-medium">
+                        Shweta, one of your direct reports, has been with Technology ONE for the past 1 year. A mother of two 3-year-old twin boys, she had taken a couple of years off to focus on her family commitments before resuming her career last year. In the past couple of review meetings with the client, you have noticed that she tends to be a bit hesitant and unsure while responding to certain queries, often leaning on her colleagues to respond on her behalf. You’ve noticed that the client has also started directing his queries to the others on the team.​ <br><br>
+                        You bring this up during your next one-on-one connect with her. Though reserved at first, she says “I feel a bit out of my depth when it comes to technical questions. I feel like my colleagues are far ahead of me in terms of their technology quotient, and I am concerned I might say something that is incorrect.” What would be the best way to help and support Shweta here?​
+                    </p>
+                    <div class="space-y-3 pt-2">
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                            <input type="radio" name="moment1" value="A" class="mt-1 mr-3 accent-violet-700" required>
+                            <span class="text-xs text-slate-600 leading-normal"><strong>A.</strong> Help Shweta realise that improving her technology skills and knowledge is key to her career growth and is important for better client engagement too. While you understand her time pressures, she must understand that the onus of her development rests with her. You suggest that she find a few additional hours during the weekend to upskill herself. ​</span>
+                        </label>
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                            <input type="radio" name="moment1" value="B" class="mt-1 mr-3 accent-violet-700">
+                            <span class="text-xs text-slate-600 leading-normal"><strong>B.</strong> You realise it is not easy for Shweta to juggle day-to-day work and her family commitments, let alone find time to upskill herself. Work with her to find a flexible work schedule that suits her and can allow her to free up a few hours every week to upskill herself. ​</span>
+                        </label>
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-all">
+                            <input type="radio" name="moment1" value="C" class="mt-1 mr-3 accent-violet-700">
+                            <span class="text-xs text-slate-600 leading-normal"><strong>C.</strong> You realize it is not easy for Shweta to juggle day-to-day work and her family commitments. Work with her to find ways in which she could delegate a few of her activities to her team members. You hope this can free up a few hours to upskill herself. Encourage her to leverage the more knowledgeable team members by setting up an hour every Friday with them and use this time to learn from them.</span>
+                        </label>
+                    </div>
+                    <div class="flex justify-end pt-4">
+                        <button type="button" onclick="navigateToPage(2)" class="px-6 py-2.5 bg-slate-900 text-white font-medium text-xs rounded-lg tracking-wider hover:bg-slate-800 transition-all cursor-pointer">
+                            Next Stage ▲
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PAGE 2 SCREEN -->
+                <div id="page-moment2" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <span class="text-pink-600 font-bold uppercase tracking-wider text-[10px]">Strategic Layer 2 of 3</span>
+                        <span class="text-xs font-semibold text-slate-400">Section: Operational Speed Metrics</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 serif-title">Moment 2: Technology ONE’s Showcase ​</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed bg-amber-50/60 p-4 rounded-xl border border-amber-100 font-medium">
+                        Your team is generating ideas to create a “solution showcase document” for the project you are working on. The request came to you from your manager and this showcase will be presented at the Annual Technology ONE Global Summit. This is a fantastic opportunity to showcase your team’s capabilities and the business impact your team could create for the client. A good showcase at an event like this can help Technology ONE further cement its reputation as truly cutting-edge technology partner.​<br><br>
+                        However, it quickly becomes apparent that there are confusion and tension in the team about the best way to structure this showcase document. The team seems to be stuck on how to proceed. Based on your previous experience of creating such documents, you have a clear idea of the right structure and flow for the showcase document. The teams also under a time constraint to create this business case by the end of the day, as your manager wants to review it later and provide his inputs. As the manager of the team, what are you going to do? ​
+                    </p>
+                    <div class="space-y-3 pt-2">
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer transition-all">
+                            <input type="radio" name="moment2" value="A" class="mt-1 mr-3 accent-violet-700" required>
+                            <span class="text-xs text-slate-600 leading-normal"><strong>A.</strong> Step in to help: You are accountable for the success of this team, and from what you can tell right now, they are in need of your expertise. You are directly involved throughout the rest of this creative session, and then you commit time to helping the team craft the showcase document.​</span>
+                        </label>
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer transition-all">
+                            <input type="radio" name="moment2" value="B" class="mt-1 mr-3 accent-violet-700">
+                            <span class="text-xs text-slate-600 leading-normal"><strong>B.</strong> Step up ‒ then step back: You do not want the team to churn needlessly. Step in temporarily to provide a framework for creating the flow, and then turn the conversation back over to the team. You hope that this intervention will be enough to get the team moving again.​</span>
+                        </label>
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer transition-all">
+                            <input type="radio" name="moment2" value="C" class="mt-1 mr-3 accent-violet-700">
+                            <span class="text-xs text-slate-600 leading-normal"><strong>C.</strong> Let the team solve it: You have seen too many managers fall into the trap of being overly directive, so you let the team work through this themselves. Discussions like this are part of team dynamics and intervening at this point would diminish the collective efforts and capability of the group in the long run.​</span>
+                        </label>
+                    </div>
+                    <div class="flex justify-between pt-4">
+                        <button type="button" onclick="navigateToPage(1)" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-medium text-xs rounded-lg tracking-wider hover:bg-slate-300 transition-all cursor-pointer">
+                            Back
+                        </button>
+                        <button type="button" onclick="navigateToPage(3)" class="px-6 py-2.5 bg-slate-900 text-white font-medium text-xs rounded-lg tracking-wider hover:bg-slate-800 transition-all cursor-pointer">
+                            Next Stage ▲
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PAGE 3 SCREEN -->
+                <div id="page-moment3" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <span class="text-pink-600 font-bold uppercase tracking-wider text-[10px]">Strategic Layer 3 of 3</span>
+                        <span class="text-xs font-semibold text-slate-400">Section: SLA Governance Matrix</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 serif-title">Moment 3: Kate’s Portal Concerns​</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed bg-amber-50/60 p-4 rounded-xl border border-amber-100 font-medium">
+                        Kate from Global-All calls you and says she was not able to access one of your solution portals for nearly 3 hours today. She points out that as per the agreement, the scheduled downtime for the portal was not supposed to be during this time. This is the third time this situation has come up. Kate says she is starting to doubt your ability to deliver on other KPIs as well.​ <br><br>
+                        What do you tell Kate?​
+                    </p>
+                    <div class="space-y-3 pt-2">
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer transition-all">
+                            <input type="radio" name="moment3" value="A" class="mt-1 mr-3 accent-violet-700" required>
+                            <span class="text-xs text-slate-600 leading-normal"><strong>A.</strong> Apologize to Kate for the issue and let her know that the issue will be resolved at the earliest. Mention to Kate that Technology One has metal other KPIs consistently till date.​</span>
+                        </label>
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer transition-all">
+                            <input type="radio" name="moment3" value="B" class="mt-1 mr-3 accent-violet-700">
+                            <span class="text-xs text-slate-600 leading-normal"><strong>B.</strong> Apologize to Kate and work with the team to figure out the reason behind the outages. Create a detailed report to explain the reasons for the outage. Mention to Kate that the issue will be resolved as soon as possible.</span>
+                        </label>
+                        <label class="flex items-start p-4 rounded-xl border border-slate-200 hover:bg-slate-50/50 cursor-pointer transition-all">
+                            <input type="radio" name="moment3" value="C" class="mt-1 mr-3 accent-violet-700">
+                            <span class="text-xs text-slate-600 leading-normal"><strong>C.</strong> Apologize to Kate and create a detailed action plan with the team to resolve this issue and share the details with Kate.​</span>
+                        </label>
+                    </div>
+                    <div class="flex justify-between pt-4">
+                        <button type="button" onclick="navigateToPage(2)" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-medium text-xs rounded-lg tracking-wider hover:bg-slate-300 transition-all cursor-pointer">
+                            Back
+                        </button>
+                        <button type="button" onclick="evaluateAssessmentAndCompileReport()" class="px-6 py-2.5 bg-violet-900 text-white font-bold text-xs rounded-lg tracking-wider hover:bg-violet-950 transition-all cursor-pointer uppercase shadow-md">
+                            Submit Assessment Core
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- STEP 3: DEEP EVALUATION INTEGRATED REPORT ARCHITECTURE -->
+        <div id="step-report" class="hidden space-y-6">
+            
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-emerald-50 border border-emerald-200 p-5 rounded-xl shadow-sm">
+                <div>
+                    <h3 class="text-emerald-900 font-bold text-sm">Deep Evaluation Report Successfully Generated</h3>
+                    <p class="text-xs text-emerald-700">The metrics have been cross-checked and locked under executive competency vectors.</p>
+                </div>
+                <button onclick="downloadPDF()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow font-medium flex items-center space-x-2 transition-all text-xs cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Download Official PDF Report</span>
+                </button>
+            </div>
+
+            <!-- PDF PRINT ELEMENT TARGET AREA -->
+            <div id="pdf-container" class="bg-white rounded-2xl border border-slate-300 shadow-xl p-6 md:p-10 space-y-8 bg-white">
+                
+                <!-- Report Document Title Strip Header -->
+                <div class="border-b-2 border-slate-900 pb-6 flex justify-between items-end">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold block">Assessment Certification Engine</span>
+                        <h2 class="text-xl font-black text-slate-900 serif-title mt-0.5">Case Study Client Stakeholder Management</h2>
+                        <p class="text-[11px] text-slate-500 mt-1">Evaluation Reference Date: <span id="report-date">June 1, 2026</span> | Authenticated Candidate: <span class="font-bold text-violet-900 id-display text-xs">Participant</span></p>
+                    </div>
+                    <div class="text-right">
+                        <!-- Pure Local Resource Pointer (Bypasses Canvas CORS Breaks) -->
+                        <img src="logo_2.png" alt="AWSMOSIS" class="h-10 object-contain ml-auto mb-1" crossorigin="anonymous" onerror="this.style.display='none';">
+                        <p class="text-xs font-bold text-slate-400 font-sans tracking-tight">AWSMOSIS Capability Hub</p>
+                        <p class="text-[8px] uppercase tracking-widest text-slate-400 -mt-0.5">Transition Redefined</p>
+                    </div>
+                </div>
+
+                <!-- HIGHER EXECUTIVE RATING HIGHLIGHTS -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Inclusive Team Leadership</p>
+                        <div class="flex items-baseline space-x-2 mt-1">
+                            <span id="score-m1" class="text-lg font-bold text-slate-900">--</span>
+                        </div>
+                        <p id="label-m1" class="text-[11px] font-medium mt-1 text-slate-500">Processing Analytics...</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Situational Agility Vector</p>
+                        <div class="flex items-baseline space-x-2 mt-1">
+                            <span id="score-m2" class="text-lg font-bold text-slate-900">--</span>
+                        </div>
+                        <p id="label-m2" class="text-[11px] font-medium mt-1 text-slate-500">Processing Analytics...</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">SLA Stakeholder Governance</p>
+                        <div class="flex items-baseline space-x-2 mt-1">
+                            <span id="score-m3" class="text-lg font-bold text-slate-900">--</span>
+                        </div>
+                        <p id="label-m3" class="text-[11px] font-medium mt-1 text-slate-500">Processing Analytics...</p>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC ANALYTICAL CHANNELS BREAKDOWN -->
+                <div class="space-y-6">
+                    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-1.5">Granular Structural Vector Matrix Breakdown</h3>
+                    
+                    <!-- Moment 1 Section Card -->
+                    <div class="space-y-2 p-4 rounded-xl border border-slate-200 bg-slate-50/40">
+                        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Vector 1: Shweta’s Reservations (Psychological Safety Layer)</h4>
+                        <p class="text-[11px] text-slate-500 italic">Registered Option Choice: <span id="selected-m1" class="font-bold text-violet-900">None</span></p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-1">
+                            <div>
+                                <span class="block font-bold text-amber-900 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Identified Threat Metric</span>
+                                <p id="gap-m1" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-violet-900 bg-violet-50 border border-violet-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Development Focus Axis</span>
+                                <p id="dev-m1" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-emerald-900 bg-emerald-50 border border-emerald-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Remediation Action Matrix</span>
+                                <p id="action-m1" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Moment 2 Section Card -->
+                    <div class="space-y-2 p-4 rounded-xl border border-slate-200 bg-slate-50/40">
+                        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Vector 2: Technology ONE Showcase (Operational Bottleneck Resolution)</h4>
+                        <p class="text-[11px] text-slate-500 italic">Registered Option Choice: <span id="selected-m2" class="font-bold text-violet-900">None</span></p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-1">
+                            <div>
+                                <span class="block font-bold text-amber-900 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Identified Threat Metric</span>
+                                <p id="gap-m2" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-violet-900 bg-violet-50 border border-violet-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Development Focus Axis</span>
+                                <p id="dev-m2" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-emerald-900 bg-emerald-50 border border-emerald-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Remediation Action Matrix</span>
+                                <p id="action-m2" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Moment 3 Section Card -->
+                    <div class="space-y-2 p-4 rounded-xl border border-slate-200 bg-slate-50/40">
+                        <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Vector 3: Kate’s Portal Concerns (Escalation Strategic Recovery)</h4>
+                        <p class="text-[11px] text-slate-500 italic">Registered Option Choice: <span id="selected-m3" class="font-bold text-violet-900">None</span></p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs pt-1">
+                            <div>
+                                <span class="block font-bold text-amber-900 bg-amber-50 border border-amber-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Identified Threat Metric</span>
+                                <p id="gap-m3" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-violet-900 bg-violet-50 border border-violet-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Development Focus Axis</span>
+                                <p id="dev-m3" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                            <div>
+                                <span class="block font-bold text-emerald-900 bg-emerald-50 border border-emerald-200/50 px-2 py-0.5 rounded text-[9px] uppercase">Remediation Action Matrix</span>
+                                <p id="action-m3" class="text-slate-600 mt-1 text-[11px]"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPREHENSIVE SCENARIO ANALYSIS GRID FOR PARTICIPANT CLARITY -->
+                <div class="space-y-4 page-break">
+                    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-widest border-b-2 border-slate-900 pb-2">Full Assessment Scenario Analysis Matrix</h3>
+                    <p class="text-[11px] text-slate-500 italic">Review the precise operational impacts and diagnostic outcomes of selecting options A, B, or C below:</p>
+                    
+                    <!-- Moment 1 Scenarios -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                        <div class="bg-slate-900 text-white p-3 font-bold uppercase tracking-wider text-[10px]">
+                            Scenario Mapping - Moment 1: Shweta's Reservations
+                        </div>
+                        <div class="p-3 bg-white space-y-2 divide-y divide-slate-100">
+                            <div class="pt-1"><p class="text-[11px] text-slate-700"><strong>Option A Scenario:</strong> Shweta feels heavily isolated and penalized for her family commitments. Forcing weekend work triggers burnout and turnover risk, decreasing team trust dynamics.</p></div>
+                            <div class="pt-2"><p class="text-[11px] text-slate-700"><strong>Option B Scenario:</strong> Shweta feels emotionally supported via schedule flexibility, but technical skill stagnation remains unresolved, causing long-term execution blockages.</p></div>
+                            <div class="pt-2"><p class="text-[11px] text-slate-700"><strong>Option C [Optimal]:</strong> Shweta thrives under integrated psychological safety frameworks. Work re-allocation combined with structured peer upskilling restores client trust seamlessly.</p></div>
+                        </div>
+                    </div>
+
+                    <!-- Moment 2 Scenarios -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                        <div class="bg-slate-900 text-white p-3 font-bold uppercase tracking-wider text-[10px]">
+                            Scenario Mapping - Moment 2: Solution Showcase Document
+                        </div>
+                        <div class="p-3 bg-white space-y-2 divide-y divide-slate-100">
+                            <div class="pt-1"><p class="text-[11px] text-slate-700"><strong>Option A Scenario:</strong> The manager builds dependency habits. The team delivers the document on time but abdicates strategic responsibility, stalling leadership growth.</p></div>
+                            <div class="pt-2"><p class="text-[11px] text-slate-700"><strong>Option B [Optimal]:</strong> Breaks the operational logjam immediately. Providing clear structural frames and retreating maximizes both delivery speed and long-term team autonomy.</p></div>
+                            <div class="pt-2"><p class="text-[11px] text-slate-700"><strong>Option C Scenario:</strong> Total delivery failure. Under acute time-boxing, letting a confused team churn relentlessly misses managerial delivery targets entirely.</p></div>
+                        </div>
+                    </div>
+
+                    <!-- Moment 3 Scenarios -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                        <div class="bg-slate-900 text-white p-3 font-bold uppercase tracking-wider text-[10px]">
+                            Scenario Mapping - Moment 3: Kate's Portal Concerns
+                        </div>
+                        <div class="p-3 bg-white space-y-2 divide-y divide-slate-100">
+                            <div class="pt-1"><p class="text-[11px] text-slate-700"><strong>Option A Scenario:</strong> Complete partnership fracture. Defensively dismissing structural client escalations by deflecting to other targets destroys professional trust layers completely.</p></div>
+                            <div class="pt-2"><p class="text-[11px] text-slate-700"><strong>Option B Scenario:</strong> Discovers root failure causes, but delaying concrete prevention plans forces the stakeholder to spend family hours tracking your platform deployment stability.</p></div>
+                            <div class="pt-2"><p class="text-[11px] text-slate-700"><strong>Option C [Optimal]:</strong> Restores professional confidence immediately. Providing systemic action maps aligns perfectly with Kate's methodical requirements, preserving relationship health.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANALYTICAL METHODOLOGY SPECIFICATION -->
+                <section class="border-t border-slate-300 pt-6 space-y-3">
+                    <h3 class="text-xs font-bold text-slate-900 uppercase tracking-widest">Analytical Framework Basis Specification</h3>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">
+                        This evaluation matrix maps user reactions to complex operational problems using **Situational Corporate Agility & SLA Alignment Rulesets**. Rather than measuring simple binary correctness, the diagnostic engine evaluates choices against three unique behavioral models:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[10px] pt-1">
+                        <div class="p-3 border border-slate-200 bg-slate-50/50 rounded-lg">
+                            <span class="block font-bold text-slate-900 uppercase mb-1">1. Inclusive Talent Optimization</span>
+                            <p class="text-slate-500 leading-normal">Evaluates the capability to drive upskilling frameworks for returning high-value professionals without weaponizing timeline metrics or damaging internal psychological safety baselines.</p>
+                        </div>
+                        <div class="p-3 border border-slate-200 bg-slate-50/50 rounded-lg">
+                            <span class="block font-bold text-slate-900 uppercase mb-1">2. Agile Framework Autonomy</span>
+                            <p class="text-slate-500 leading-normal">Measures a leader's ability to inject critical structural framing into deadlocked teams during time-boxed scenarios, avoiding micro-management pitfalls.</p>
+                        </div>
+                        <div class="p-3 border border-slate-200 bg-slate-50/50 rounded-lg">
+                            <span class="block font-bold text-slate-900 uppercase mb-1">3. SLA Account Recovery</span>
+                            <p class="text-slate-500 leading-normal">Assesses capability to recover from client platform outages using transparent accountability mapping, matching the rigorous quality standards expected by stakeholders like Kate Beck.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PDF Layout Footer Disclaimer -->
+                <div class="border-t border-slate-200 pt-4 text-center text-[10px] text-slate-400 font-medium">
+                    <p>© 2026 AWSMOSIS. All rights reserved. Transition Redefined.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER DISCLAIMER LAYER -->
+    <footer class="bg-slate-900 text-white text-xs py-6 px-6 mt-12 border-t-4 border-pink-600">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex flex-col">
+                <span class="font-bold text-sm tracking-widest text-white serif-title">AWSMOSIS</span>
+                <span class="text-[10px] text-slate-400">Transition Redefined...</span>
+            </div>
+            <div class="text-center md:text-right text-[11px] text-slate-400 space-y-1">
+                <p>© 2026 AWSMOSIS. All strategic corporate simulation materials are proprietary.</p>
+                <p>System optimized for secure offline PDF rendering streams across all standard mobile and web nodes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ENGINE ARCHITECTURE JavaScript -->
+    <script>
+        function startAssessment() {
+            const name = document.getElementById('participant-name').value.trim();
+
+            if (!name) {
+                alert('Validation Alert: Please specify your Participant Name to log in.');
+                return;
+            }
+
+            document.querySelectorAll('.id-display').forEach(el => {
+                el.textContent = name;
+            });
+
+            document.getElementById('step-login').classList.add('hidden');
+            document.getElementById('step-assessment').classList.remove('hidden');
+            navigateToPage(1);
+        }
+
+        function toggleDossier() {
+            const content = document.getElementById('dossier-content');
+            const indicator = document.getElementById('dossier-toggle-text');
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                indicator.textContent = "Collapse Material ▲";
+            } else {
+                content.classList.add('hidden');
+                indicator.textContent = "Expand Material ▼";
+            }
+        }
+
+        function navigateToPage(pageNum) {
+            document.getElementById('page-moment1').classList.add('hidden');
+            document.getElementById('page-moment2').classList.add('hidden');
+            document.getElementById('page-moment3').classList.add('hidden');
+
+            if(pageNum === 1) {
+                document.getElementById('page-moment1').classList.remove('hidden');
+            } else if(pageNum === 2) {
+                const r1 = document.querySelector('input[name="moment1"]:checked');
+                if(!r1) { alert('Prerequisite: Please select an option for Moment 1 to continue.'); navigateToPage(1); return; }
+                document.getElementById('page-moment2').classList.remove('hidden');
+            } else if(pageNum === 3) {
+                const r2 = document.querySelector('input[name="moment2"]:checked');
+                if(!r2) { alert('Prerequisite: Please select an option for Moment 2 to continue.'); navigateToPage(2); return; }
+                document.getElementById('page-moment3').classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function evaluateAssessmentAndCompileReport() {
+            const r3 = document.querySelector('input[name="moment3"]:checked');
+            if(!r3) { alert('Prerequisite: Please select an option for Moment 3 to submit.'); return; }
+
+            const m1 = document.querySelector('input[name="moment1"]:checked').value;
+            const m2 = document.querySelector('input[name="moment2"]:checked').value;
+            const m3 = document.querySelector('input[name="moment3"]:checked').value;
+
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('report-date').textContent = new Date().toLocaleDateString('en-US', options);
+
+            // EVALUATIVE VECTOR ANALYSIS MATRIX 1
+            document.getElementById('selected-m1').textContent = `Option ${m1}`;
+            if(m1 === 'A') {
+                document.getElementById('score-m1').textContent = "Needs Development";
+                document.getElementById('label-m1').textContent = "Transactional Management Mode";
+                document.getElementById('gap-m1').textContent = "Delegates development accountability aggressively. Fails to account for psychological safety or the dynamic load of a returning professional managing severe time constraints.";
+                document.getElementById('dev-m1').textContent = "Empathy-driven resource planning, intentional inclusion strategy, systemic psychological safety implementation.";
+                document.getElementById('action-m1').textContent = "Re-align one-on-ones around structured developmental mapping. Incorporate safe zones for technical cross-training without weaponizing deadlines.";
+            } else if(m1 === 'B') {
+                document.getElementById('score-m1').textContent = "Proficient";
+                document.getElementById('label-m1').textContent = "Empathetic Accommodator Profile";
+                document.getElementById('gap-m1').textContent = "Correctly unburdens short-term schedules via systemic flexibility, but falls flat on utilizing peer ecosystems or structural upskilling paths within core hours.";
+                document.getElementById('dev-m1').textContent = "Peer-leveraged mentorship operationalization, balancing wellness parameters with clear execution baselines.";
+                document.getElementById('action-m1').textContent = "Codify the flexible framework within team tracking systems while pairing her with a technical mentor to avoid workspace isolation.";
+            } else {
+                document.getElementById('score-m1').textContent = "Exemplary";
+                document.getElementById('label-m1').textContent = "Strategic Transformational Leader";
+                document.getElementById('gap-m1').textContent = "None identified. Maximizes both structural team optimization (work redistribution) and creates peer-accelerated knowledge pathways.";
+                document.getElementById('dev-m1').textContent = "Scale this peer-to-peer mentorship blueprint across the wider Technology ONE Advanced Delivery Centers.";
+                document.getElementById('action-m1').textContent = "Execute the Friday knowledge sync immediate protocol. Set up an engineering review checkpoint in 30 days to systematically monitor her tech quotient metrics.";
+            }
+
+            // EVALUATIVE VECTOR ANALYSIS MATRIX 2
+            document.getElementById('selected-m2').textContent = `Option ${m2}`;
+            if(m2 === 'A') {
+                document.getElementById('score-m2').textContent = "Needs Development";
+                document.getElementById('label-m2').textContent = "Directive Micromanager Core";
+                document.getElementById('gap-m2').textContent = "Incurs severe team learned-helplessness. Risks complete downstream capacity breakdown by substituting team agency with over-direction under short time horizons.";
+                document.getElementById('dev-m2').textContent = "Autonomy-supportive leadership structures, strategic delegation, situational agility.";
+                document.getElementById('action-m2').textContent = "Transition immediate ownership of execution phases back to pod structures. Use post-mortems to discover structural alignment flaws.";
+            } else if(m2 === 'B') {
+                document.getElementById('score-m2').textContent = "Exemplary";
+                document.getElementById('label-m2').textContent = "High-Velocity Enabler Framework";
+                document.getElementById('gap-m2').textContent = "None identified. Strikes the exact situational leadership balance: Intervenes to break a structural deadlock via framework mapping, then steps away instantly to maintain team scale and ownership.";
+                document.getElementById('dev-m2').textContent = "Advanced frameworking methodologies to accelerate ideological processing in the earliest stages of team formation.";
+                document.getElementById('action-m2').textContent = "Codify this rapid-intervention framework blueprint into a manager training deck for the upcoming Global Summit.";
+            } else {
+                document.getElementById('score-m2').textContent = "Proficient";
+                document.getElementById('label-m2').textContent = "Hands-Off Purist Stance";
+                document.getElementById('gap-m2').textContent = "Fails to pivot for strict delivery timelines. Misses critical operational contexts where deadlocks under tight parameters require intentional structural intervention.";
+                document.getElementById('dev-m2').textContent = "Time-bound situational adjustments, bottleneck resolution under high stress parameters.";
+                document.getElementById('action-m2').textContent = "Institute soft gating rules: If ideation hits an absolute bottleneck lasting past 90 minutes, trigger mandatory framing workshops.";
+            }
+
+            // EVALUATIVE VECTOR ANALYSIS MATRIX 3
+            document.getElementById('selected-m3').textContent = `Option ${m3}`;
+            if(m3 === 'A') {
+                document.getElementById('score-m3').textContent = "Needs Development";
+                document.getElementById('label-m3').textContent = "Defensive Relationship Style";
+                document.getElementById('gap-m3').textContent = "Dismissive of customer SLA deviations. Defensive referencing of unrelated metrics directly insults the client's current operational pain points and breaks trust.";
+                document.getElementById('dev-m3').textContent = "High-stakes customer relationship recovery, escalation ownership, active validation systems.";
+                document.getElementById('action-m3').textContent = "Issue an immediate remediation email focusing entirely on Root Cause Analysis (RCA) without mentioning conflicting operational KPIs.";
+            } else if(m3 === 'B') {
+                document.getElementById('score-m3').textContent = "Proficient";
+                document.getElementById('label-m3').textContent = "Reactive Repairer Strategy";
+                document.getElementById('gap-m3').textContent = "Provides diagnostic transparency via reporting, but displays an analytical gap by delaying a structured preventative action plan for an ongoing chronic failure (3rd incident).";
+                document.getElementById('dev-m3').textContent = "Proactive preventative governance models, systemic operational risk design.";
+                document.getElementById('action-m3').textContent = "Augment the current diagnostic investigation report with a dynamic fail-safe system roadmap to ensure total outage elimination.";
+            } else {
+                document.getElementById('score-m3').textContent = "Exemplary";
+                document.getElementById('label-m3').textContent = "Trusted Strategic Corporate Advisor";
+                document.getElementById('gap-m3').textContent = "None identified. Directly targets Kate’s psychological profile: prioritizes transparency, respects her strict personal/family schedules, and immediately supplies systemic action tracking to win back strategic confidence.";
+                document.getElementById('dev-m3').textContent = "Advanced client co-innovation framing during active high-intensity platform crises.";
+                document.getElementById('action-m3').textContent = "Transmit the formalized structural roadmap within 12 hours. Set up a bi-weekly transparency call with Kate to systematically audit infrastructure resilience metrics.";
+            }
+
+            document.getElementById('step-assessment').classList.add('hidden');
+            document.getElementById('step-report').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Firewall-proof, pure CSS-canvas PDF generation engine
+        function downloadPDF() {
+            const element = document.getElementById('pdf-container');
+            const nameKey = document.getElementById('participant-name').value.trim().replace(/\s+/g, '_') || 'Participant';
+            
+            const opt = {
+                margin:       [0.4, 0.4, 0.4, 0.4],
+                filename:     `Stakeholder_Management_Report_${nameKey}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { 
+                    scale: 2, 
+                    useCORS: false,       /* Avoids triggering firewall CORS blocks */
+                    allowTaint: true,     /* Safeguards inline canvas processing loops */
+                    letterRendering: true, 
+                    logging: false 
+                },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'] }
+            };
+
+            // Execute clean sequential download pipeline
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
